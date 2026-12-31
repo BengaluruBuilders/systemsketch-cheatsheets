@@ -119,7 +119,7 @@
     <div class="in">
       <span class="kicker" style="display:inline-block;border:1px solid var(--hair);background:var(--tint);padding:6px 11px;border-radius:4px;">30-Day System Design · Day 11</span>
       <h1>Bloom Filters <span style="color:var(--taupe);font-weight:400;">— the cheat sheet</span></h1>
-      <p class="lead" style="font-size:20px;margin:14px 0 0;max-width:660px;">How an app checks <span class="clay">“is this username taken?”</span> against a billion names in an instant — using a tiny row of bits instead of the database.</p>
+      <p class="lead" style="font-size:20px;margin:14px 0 0;max-width:660px;">How an app can check <span class="clay">“is this username taken?”</span> — using a small row of bits, and asking the database only when the answer is “maybe.”</p>
     </div>
   </header>
 
@@ -135,7 +135,7 @@
     <div class="grain"></div>
     <div class="in">
       <div class="eyebrow" style="color:var(--taupe);margin-bottom:10px;">The mental model</div>
-      <p class="body" style="margin:0;">You type a username into an app like Instagram. The instant you stop, it says <b>taken</b> or <b>available</b> — checked against a <b>billion</b> names. Keep every taken name's fingerprint in a Bloom filter: if it says <b class="green">“definitely not in the set,”</b> the name is <b>guaranteed free</b> — answer instantly, <b>no database hit</b>. If it says <b class="clay">“maybe,”</b> do <b>one</b> real lookup to confirm. Most names people try are free, so the filter handles the common case alone.</p>
+      <p class="body" style="margin:0;">You type a new username, and the app says <b>taken</b> or <b>available</b>. Here is one way an app can check. Keep every taken name's fingerprint in a Bloom filter: if it says <b class="green">“definitely not in the set,”</b> the name is <b>not taken</b> at that moment — answer with <b>no database hit</b> for this check. If it says <b class="clay">“maybe,”</b> do <b>one</b> real lookup to confirm. “Free” means free right now: the database still has to save the name at sign-up.</p>
     </div>
   </div>
 
@@ -224,7 +224,7 @@ m = −n·ln p / (ln2)²&nbsp;&nbsp;<span style="color:var(--dtaupe);"># bits fo
     <div class="grain"></div>
     <div class="in">
       <div class="eyebrow" style="color:var(--taupe);margin-bottom:12px;">Where it's used (and the catch)</div>
-      <p class="body" style="margin:0 0 12px;"><b>#1 use — LSM databases</b> (Cassandra, HBase, Bigtable, RocksDB): a Bloom filter <b>per SSTable</b> answers “could this key be in this file?” so reads skip disk files that definitely don't contain the key. Also: <b>CDNs</b> (Akamai skips caching one-hit-wonders), <b>Postgres</b> <span class="ic">bloom</span> index, early <b>Chrome</b> Safe Browsing, <b>Medium</b> (don't re-recommend read articles), <b>distributed caches</b> (skip the RPC).</p>
+      <p class="body" style="margin:0 0 12px;"><b>#1 use — LSM databases</b> (Cassandra, HBase, Bigtable, RocksDB): a Bloom filter <b>per SSTable</b> answers “could this key be in this file?” so reads skip disk files that definitely don't contain the key. Also: <b>CDNs</b> (Akamai skips caching one-hit-wonders), <b>Postgres</b> <span class="ic">bloom</span> index, early <b>Chrome</b> Safe Browsing, <b>distributed caches</b> (skip the RPC).</p>
       <p class="body" style="margin:0;"><b>Can't delete</b> (clearing shared bits would create false negatives) → use a <b>counting Bloom filter</b> or a <b>cuckoo filter</b> (which also supports delete + better cache locality). <b>Don't use</b> when you need exact membership, retrieval, or when a false positive is unsafe.</p>
     </div>
   </div>
