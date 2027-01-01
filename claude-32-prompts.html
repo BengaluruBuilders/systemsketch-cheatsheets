@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>32 prompts for your app</title>
+<meta name="description" content="All 32 prompts, ready to copy, and the prompts that check what Claude did.">
+<style>
+  :root{
+    --bg:#E5E0D3;
+    --paper:#F0EEE6;
+    --ink:#141413;
+    --ink-soft:#2C2A26;
+    --manilla:#F5E3C7;
+    --tint:#F2ECE0;
+    --box:#E9E3D6;
+    --taupe:#5E574B;
+    --manilla-eyebrow:#634B30;
+    --hair:rgba(20,20,19,.15);
+    --clay:#CC785C;
+    --clay-line:#D97757;
+    --clay-hover:#E38A6C;
+    --clay-ink:#944832;
+    --link:#7C3A28;
+    --dbg:#1A1915;
+    --dbox:#12110E;
+    --dtext:#E8E4D8;
+    --dhair:rgba(232,228,216,.18);
+    --dtaupe:#B5AA96;
+    --ok-bg:#E2ECE0;
+    --ok-ink:#2E4E28;
+    --ok-bd:rgba(46,78,40,.28);
+    --fail-bg:#F5E2DA;
+    --fail-ink:#843522;
+    --fail-bd:rgba(132,53,34,.28);
+    --na-bg:#EAE4D7;
+    --na-ink:#4A443A;
+    --na-bd:rgba(20,20,19,.20);
+    --warn-bg:#F5E9CE;
+    --warn-ink:#6E4E12;
+    --warn-bd:rgba(110,78,18,.28);
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --shadow:0 1px 1px rgba(20,20,19,.04),0 6px 14px rgba(20,20,19,.08),0 18px 40px rgba(20,20,19,.06);
+    --shadowd:0 1px 1px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.4),0 24px 50px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  .wrap{
+    max-width:900px;
+    margin:0 auto;
+    padding:18px 14px 56px;
+  }
+  .grain{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    opacity:.05;
+    mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .card{
+    position:relative;
+    border:1px solid var(--hair);
+    background:var(--paper);
+    border-radius:14px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    padding:20px 18px;
+    margin-bottom:18px;
+  }
+  .card.header-card{padding:22px 18px 20px;}
+  .card.dark{
+    background:var(--dbg);
+    color:var(--dtext);
+    border-color:var(--dhair);
+    box-shadow:var(--shadowd);
+  }
+  .card.manilla{
+    background:var(--manilla);
+  }
+  .in{position:relative;}
+
+  .kicker{
+    display:inline-block;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--taupe);
+    border:1px solid var(--hair);
+    background:var(--tint);
+    padding:5px 10px;
+    border-radius:4px;
+  }
+  .eyebrow{
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--taupe);
+    margin:0 0 12px;
+  }
+  .card.dark .eyebrow{color:var(--dtaupe);}
+  .card.manilla .eyebrow{color:var(--manilla-eyebrow);}
+
+  h1{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:34px;
+    line-height:1.06;
+    letter-spacing:-.02em;
+    margin:16px 0 0;
+  }
+  .clay-ink{color:var(--clay-ink);}
+  .lead{
+    font-family:var(--serif);
+    font-style:italic;
+    color:#3A3731;
+    font-size:17.5px;
+    line-height:1.45;
+    margin:12px 0 0;
+    max-width:660px;
+  }
+  .note{
+    font-size:14px;
+    color:var(--taupe);
+    line-height:1.5;
+    margin:10px 0 0;
+  }
+  .card-title{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:25px;
+    line-height:1.15;
+    letter-spacing:-.01em;
+    margin:0 0 14px;
+    color:var(--dtext);
+  }
+
+  /* proof prompt code box */
+  .code-wrap{
+    position:relative;
+    border:1px solid var(--dhair);
+    border-radius:10px;
+    background:var(--dbox);
+    overflow:hidden;
+  }
+  .code-box{
+    margin:0;
+    padding:14px;
+    font-family:var(--mono);
+    font-size:13.5px;
+    line-height:1.55;
+    color:var(--dtext);
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+    overflow-x:hidden;
+    max-height:260px;
+    overflow-y:hidden;
+  }
+  .code-wrap.is-open .code-box{
+    max-height:none;
+    overflow-y:visible;
+  }
+  .code-fade{
+    display:none;
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:52px;
+    pointer-events:none;
+    background:linear-gradient(to bottom,rgba(18,17,14,0),rgba(18,17,14,.95));
+  }
+  .code-wrap.has-overflow:not(.is-open) .code-fade{display:block;}
+
+  .code-actions{
+    display:flex;
+    justify-content:flex-end;
+    margin:10px 0 12px;
+  }
+
+  /* buttons */
+  button{
+    font-family:var(--sans);
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .1s ease;
+  }
+  button:focus-visible,
+  a:focus-visible{
+    outline:3px solid var(--ink);
+    outline-offset:2px;
+  }
+  .card.dark button:focus-visible{
+    outline:3px solid var(--paper);
+    outline-offset:2px;
+  }
+  button:active{transform:translateY(1px);}
+
+  .toggle-btn{
+    appearance:none;
+    background:rgba(232,228,216,.08);
+    color:var(--dtext);
+    border:1px solid rgba(232,228,216,.32);
+    border-radius:8px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    font-weight:600;
+    min-height:44px;
+    padding:8px 14px;
+  }
+  .toggle-btn:hover{background:rgba(232,228,216,.15);}
+
+  .btn-primary{
+    appearance:none;
+    display:block;
+    width:100%;
+    min-height:50px;
+    padding:12px 18px;
+    border:1px solid transparent;
+    border-radius:10px;
+    background:var(--clay-line);
+    color:var(--ink);
+    font-size:16px;
+    font-weight:700;
+    letter-spacing:-.01em;
+    text-align:center;
+  }
+  .btn-primary:hover{background:var(--clay-hover);}
+  .btn-primary.is-copied{
+    background:var(--ok-bg);
+    color:var(--ok-ink);
+  }
+
+  .btn-copy{
+    appearance:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    min-height:44px;
+    padding:10px 18px;
+    border:1px solid var(--dbg);
+    border-radius:9px;
+    background:var(--dbg);
+    color:var(--dtext);
+    font-size:15px;
+    font-weight:700;
+  }
+  .btn-copy:hover{background:#2D2B25;}
+  .btn-copy.is-copied{
+    background:var(--ok-ink);
+    border-color:var(--ok-ink);
+    color:var(--paper);
+  }
+
+  /* answer key rows */
+  .key-list{
+    margin:0;
+    padding:0;
+  }
+  .key-row{
+    display:grid;
+    grid-template-columns:92px 1fr;
+    gap:12px;
+    align-items:start;
+    padding:12px 0;
+    border-bottom:1px solid var(--hair);
+  }
+  .key-row:first-child{padding-top:2px;}
+  .key-row:last-child{padding-bottom:0;border-bottom:none;}
+  .key-row dt{margin:0;}
+  .key-row dd{
+    margin:0;
+    font-size:15.5px;
+    line-height:1.5;
+    color:var(--ink-soft);
+  }
+  .chip{
+    display:inline-block;
+    width:100%;
+    text-align:center;
+    font-family:var(--mono);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    padding:5px 6px;
+    border-radius:6px;
+    border:1px solid transparent;
+    white-space:nowrap;
+    margin-top:1px;
+  }
+  .chip-pass{background:var(--ok-bg);color:var(--ok-ink);border-color:var(--ok-bd);}
+  .chip-fail{background:var(--fail-bg);color:var(--fail-ink);border-color:var(--fail-bd);}
+  .chip-na{background:var(--na-bg);color:var(--na-ink);border-color:var(--na-bd);}
+  .chip-warn{background:var(--warn-bg);color:var(--warn-ink);border-color:var(--warn-bd);}
+
+  /* numbered steps */
+  ol.steps{
+    list-style:none;
+    margin:0;
+    padding:0;
+    counter-reset:s;
+    display:flex;
+    flex-direction:column;
+    gap:13px;
+  }
+  ol.steps li{
+    counter-increment:s;
+    display:flex;
+    gap:12px;
+    font-size:15.5px;
+    line-height:1.55;
+    color:var(--ink-soft);
+  }
+  ol.steps li::before{
+    content:counter(s);
+    flex:0 0 26px;
+    height:26px;
+    border-radius:13px;
+    background:var(--tint);
+    border:1px solid var(--hair);
+    font-family:var(--mono);
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--taupe);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-top:2px;
+  }
+
+  /* prompts section */
+  .section-title{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:26px;
+    line-height:1.15;
+    letter-spacing:-.015em;
+    color:var(--ink);
+    margin:26px 4px 14px;
+  }
+  .prompt-head{
+    display:flex;
+    align-items:baseline;
+    gap:11px;
+    margin:0 0 12px;
+  }
+  .prompt-num{
+    flex:0 0 auto;
+    min-width:28px;
+    height:28px;
+    padding:0 7px;
+    border-radius:14px;
+    background:var(--tint);
+    border:1px solid var(--hair);
+    font-family:var(--mono);
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--taupe);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .prompt-title{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:21px;
+    line-height:1.2;
+    letter-spacing:-.01em;
+    margin:0;
+    color:var(--ink);
+  }
+  .prompt-box{
+    margin:0 0 12px;
+    padding:13px 14px;
+    border-radius:10px;
+    background:var(--box);
+    border:1px solid var(--hair);
+    font-family:var(--mono);
+    font-size:13.5px;
+    line-height:1.55;
+    color:var(--ink);
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+    overflow-x:hidden;
+  }
+  .prompt-note{
+    margin:12px 0 0;
+    font-size:15px;
+    line-height:1.5;
+    color:var(--ink-soft);
+  }
+  .prompt-result{
+    margin:6px 0 0;
+    font-size:13.5px;
+    line-height:1.45;
+    color:var(--taupe);
+  }
+
+  /* manilla points and limits */
+  ul.points{
+    margin:0;
+    padding:0 0 0 19px;
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+  }
+  ul.points li{
+    font-size:15.5px;
+    line-height:1.55;
+    color:var(--ink-soft);
+  }
+  ul.points li::marker{color:var(--clay-ink);}
+
+  .limits-block{
+    margin-top:18px;
+    padding-top:14px;
+    border-top:1px solid var(--hair);
+  }
+  .limits-title{
+    font-family:var(--sans);
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--manilla-eyebrow);
+    margin:0 0 8px;
+  }
+  ul.limits{
+    margin:0;
+    padding:0 0 0 18px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  ul.limits li{
+    font-size:14px;
+    line-height:1.5;
+    color:var(--ink-soft);
+  }
+  ul.limits li::marker{color:var(--manilla-eyebrow);}
+
+  /* footer */
+  footer{
+    padding:4px 4px 0;
+    font-family:var(--mono);
+    font-size:12.5px;
+    line-height:1.6;
+    color:var(--taupe);
+  }
+  a{
+    color:var(--link);
+    text-underline-offset:2px;
+  }
+  a:hover{color:var(--ink);}
+
+  .sr-only{
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0;
+    margin:-1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    white-space:nowrap;
+    border:0;
+  }
+
+  @media (max-width:375px){
+    .wrap{padding:16px 12px 52px;}
+    .card{padding:18px 16px;}
+    .card.header-card{padding:20px 16px 18px;}
+    h1{font-size:31px;}
+    .kicker{font-size:10.5px;letter-spacing:.08em;}
+    .key-row{grid-template-columns:86px 1fr;gap:10px;}
+    .chip{font-size:10.5px;}
+  }
+  @media (min-width:640px){
+    .wrap{padding:52px 24px 84px;}
+    .card{padding:26px 24px;margin-bottom:22px;}
+    .card.header-card{padding:30px 24px 26px;}
+    .kicker{font-size:12px;letter-spacing:.16em;padding:6px 11px;}
+    h1{font-size:52px;line-height:1.02;margin-top:20px;}
+    .lead{font-size:19px;margin-top:14px;}
+    .note{font-size:15px;}
+    .card-title{font-size:28px;}
+    .key-row{grid-template-columns:108px 1fr;gap:16px;padding:13px 0;}
+    .key-row dd,ol.steps li,ul.points li{font-size:16px;}
+    .section-title{font-size:30px;margin:32px 4px 16px;}
+    .prompt-title{font-size:23px;}
+    .btn-copy{width:auto;min-width:136px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+      animation-duration:.01ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.01ms !important;
+      scroll-behavior:auto !important;
+    }
+    button:active{transform:none;}
+  }
+  .intro{margin:-6px 4px 16px;font-size:15.5px;line-height:1.55;color:var(--ink-soft);}
+  .prompt-note + .prompt-result{margin-top:8px;}
+  .prompt-result{font-size:14.5px;}
+  .big-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--hair);font-size:15.5px;line-height:1.4;color:var(--ink-soft);}
+  .big-row b{font-family:var(--serif);font-size:24px;white-space:nowrap;color:var(--ink);}
+  .big-row b.slow{color:var(--fail-ink);}
+  .plain-text{margin:12px 0 0;font-size:15.5px;line-height:1.55;color:var(--ink-soft);}
+  .first-title{font-family:var(--serif);font-weight:600;font-size:25px;line-height:1.2;margin:0 0 10px;}
+  .section-title small{font-family:var(--mono);font-size:13px;font-weight:400;color:var(--taupe);white-space:nowrap;}
+  .btn-primary.all{margin:0 0 18px;}
+  .prompt-box.gap{margin-top:10px;}
+  .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border:1px solid var(--hair);border-radius:9px;background:var(--tint);font-size:14.5px;font-weight:700;text-decoration:none;}
+  .follow{font-size:17px;text-align:center;padding-top:10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="card header-card"><div class="grain" aria-hidden="true"></div><div class="in">
+<span class="kicker">bytesized.systems</span>
+<h1>32 prompts <span class="clay-ink">for your app</span></h1>
+<p class="lead">Paste one prompt at a time into a tool that can read your code, such as Claude Code. Test your app after each one.</p>
+<nav class="jump" aria-label="Jump to"><a href="#g1">Fast</a><a href="#g2">Looks good</a><a href="#g3">Secure</a><a href="#g4">Scales</a><a href="#g5">Reliable</a><a href="#checks">Check it</a></nav>
+</div></header>
+<main>
+<section class="card manilla"><div class="grain" aria-hidden="true"></div><div class="in">
+<h2 class="eyebrow">New app? Start here</h2>
+<ul class="points">
+<li>Do <a href="#n14">14 to 19</a> and <a href="#n26">26</a> first.</li>
+<li>Scales (20 to 25) can wait until you have traffic.</li>
+<li>Taking payments? Add <a href="#n25">25</a> now.</li>
+</ul>
+</div></section>
+<p class="intro" style="margin-top:0">“Copy all” is for your notes. Still send the prompts one at a time. These prompts do not make an app secure.</p>
+<h2 class="section-title" id="g1">Fast <small>1 to 7</small></h2>
+<button type="button" class="btn-primary all" data-copy="p1 p2 p3 p4 p5 p6 p7">Copy all 7 Fast prompts</button>
+<article class="card" id="n1"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">1</span><h3 class="prompt-title">Redis caching</h3></div>
+<pre class="prompt-box" id="p1">Add Redis caching to my slowest pages. Refresh it when data changes.</pre>
+<button type="button" class="btn-copy" data-copy="p1">Copy</button>
+<p class="prompt-note">Skip it if a database index is enough. Try that first, with the prompt below. On one slow page in our test: 248 ms before, about 2 ms with Redis, but 270 to 304 ms on the first visit after a new like. With two indexes and no Redis: about 3 ms, also after a like.</p>
+<p class="prompt-note"><b>The index prompt:</b></p>
+<pre class="prompt-box gap" id="index">Find the slowest database queries in this app. Add the missing indexes now, in the code. Do not change anything else.</pre>
+<button type="button" class="btn-copy" data-copy="index">Copy</button>
+</div></article>
+<article class="card" id="n2"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">2</span><h3 class="prompt-title">Debounce search</h3></div>
+<pre class="prompt-box" id="p2">Debounce the search box. Wait 300 ms after the last letter, then search.</pre>
+<button type="button" class="btn-copy" data-copy="p2">Copy</button>
+<p class="prompt-note">Skip it if your search starts only after a button.</p>
+</div></article>
+<article class="card" id="n3"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">3</span><h3 class="prompt-title">Lazy-load images</h3></div>
+<pre class="prompt-box" id="p3">Lazy-load every image below the screen. Load the top ones first.</pre>
+<button type="button" class="btn-copy" data-copy="p3">Copy</button>
+<p class="prompt-note">Skip it if your pages have only a few photos.</p>
+</div></article>
+<article class="card" id="n4"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">4</span><h3 class="prompt-title">WebP photos</h3></div>
+<pre class="prompt-box" id="p4">Convert my photos to WebP. Resize them to the size we show.</pre>
+<button type="button" class="btn-copy" data-copy="p4">Copy</button>
+<p class="prompt-note">In our 3 tries Claude could not run programs, and none finished the job. Ask: “Did you make the files, or must I run something?” Then look at your photos.</p>
+</div></article>
+<article class="card" id="n5"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">5</span><h3 class="prompt-title">Paginate results</h3></div>
+<pre class="prompt-box" id="p5">Paginate every list. Send 20 items per page, not the whole table.</pre>
+<button type="button" class="btn-copy" data-copy="p5">Copy</button>
+</div></article>
+<article class="card" id="n6"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">6</span><h3 class="prompt-title">Fix N+1 queries</h3></div>
+<pre class="prompt-box" id="p6">Find N+1 queries. Replace them with one join or one batch query.</pre>
+<button type="button" class="btn-copy" data-copy="p6">Copy</button>
+</div></article>
+<article class="card" id="n7"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">7</span><h3 class="prompt-title">Brotli compression</h3></div>
+<pre class="prompt-box" id="p7">Turn on Brotli for HTML, CSS and JS. Use gzip as the backup.</pre>
+<button type="button" class="btn-copy" data-copy="p7">Copy</button>
+<p class="prompt-note">Your host may do this already. Check your live site first.</p>
+</div></article>
+<h2 class="section-title" id="g2">Looks good <small>8 to 13</small></h2>
+<button type="button" class="btn-primary all" data-copy="p8 p9 p10 p11 p12 p13">Copy all 6 Looks good prompts</button>
+<article class="card" id="n8"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">8</span><h3 class="prompt-title">Skeleton loaders</h3></div>
+<pre class="prompt-box" id="p8">Add skeleton loaders that match the shape of each page.</pre>
+<button type="button" class="btn-copy" data-copy="p8">Copy</button>
+<p class="prompt-note">Skip it if your pages open at once.</p>
+</div></article>
+<article class="card" id="n9"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">9</span><h3 class="prompt-title">Optimistic UI</h3></div>
+<pre class="prompt-box" id="p9">Use optimistic UI for likes. Undo it if the server fails.</pre>
+<button type="button" class="btn-copy" data-copy="p9">Copy</button>
+<p class="prompt-note">Skip it if your app has no likes or small taps. Do not use it for payments.</p>
+</div></article>
+<article class="card" id="n10"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">10</span><h3 class="prompt-title">Stop layout shifts</h3></div>
+<pre class="prompt-box" id="p10">Stop layout shifts. Set a width and height on every image.</pre>
+<button type="button" class="btn-copy" data-copy="p10">Copy</button>
+</div></article>
+<article class="card" id="n11"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">11</span><h3 class="prompt-title">Responsive layout</h3></div>
+<pre class="prompt-box" id="p11">Make every page responsive. Test on phone, tablet and laptop.</pre>
+<button type="button" class="btn-copy" data-copy="p11">Copy</button>
+<p class="prompt-note">Claude may not be able to do the “test” part. Open your app on your own phone.</p>
+</div></article>
+<article class="card" id="n12"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">12</span><h3 class="prompt-title">Empty states</h3></div>
+<pre class="prompt-box" id="p12">Add empty states with one line of help and one clear button.</pre>
+<button type="button" class="btn-copy" data-copy="p12">Copy</button>
+</div></article>
+<article class="card" id="n13"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">13</span><h3 class="prompt-title">Smooth transitions</h3></div>
+<pre class="prompt-box" id="p13">Smooth the page transitions. Keep them under 300 ms.</pre>
+<button type="button" class="btn-copy" data-copy="p13">Copy</button>
+</div></article>
+<h2 class="section-title" id="g3">Secure <small>14 to 19</small></h2>
+<button type="button" class="btn-primary all" data-copy="p14 p15 p16 p17 p18 p19">Copy all 6 Secure prompts</button>
+<article class="card" id="n14"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">14</span><h3 class="prompt-title">Hash with Argon2id</h3></div>
+<pre class="prompt-box" id="p14">Hash passwords with Argon2id. Use a new salt for each password.</pre>
+<button type="button" class="btn-copy" data-copy="p14">Copy</button>
+<p class="prompt-note">Skip this if people only sign in with Google, or a sign-in service such as Supabase Auth stores the passwords.</p>
+</div></article>
+<article class="card" id="n15"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">15</span><h3 class="prompt-title">Hide your API keys</h3></div>
+<pre class="prompt-box" id="p15">Find every secret API key that reaches the browser in this app. Move it to the server and fix the code.</pre>
+<button type="button" class="btn-copy" data-copy="p15">Copy</button>
+<p class="prompt-note">Skip it if your app uses no secret key. Some keys are made to be public, like a Stripe key that starts with pk_.</p>
+<p class="prompt-note">Was a real key already in the browser? Get a new one. Moving it is not enough.</p>
+</div></article>
+<article class="card" id="n16"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">16</span><h3 class="prompt-title">Add user roles</h3></div>
+<pre class="prompt-box" id="p16">Add user roles. Check them on the server for every request.</pre>
+<button type="button" class="btn-copy" data-copy="p16">Copy</button>
+<p class="prompt-note">Skip it if all users may do the same things. If each person has their own notes or orders, also check who owns each one. Roles do not do that.</p>
+</div></article>
+<article class="card" id="n17"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">17</span><h3 class="prompt-title">Block SQL injection</h3></div>
+<pre class="prompt-box" id="p17">Use parameterised queries everywhere. Never join user text into SQL.</pre>
+<button type="button" class="btn-copy" data-copy="p17">Copy</button>
+<p class="prompt-note">Skip it if your app has no SQL database.</p>
+</div></article>
+<article class="card" id="n18"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">18</span><h3 class="prompt-title">Rate limits</h3></div>
+<pre class="prompt-box" id="p18">Add rate limits per user and per IP. Return 429 if they go over.</pre>
+<button type="button" class="btn-copy" data-copy="p18">Copy</button>
+<p class="prompt-note">For sign-in, count wrong tries for the account too, not only for the address.</p>
+</div></article>
+<article class="card" id="n19"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">19</span><h3 class="prompt-title">Secure cookies</h3></div>
+<pre class="prompt-box" id="p19">Set login cookies to HttpOnly, Secure and SameSite=Lax.</pre>
+<button type="button" class="btn-copy" data-copy="p19">Copy</button>
+<p class="prompt-note">Skip it if your app has no login cookie of its own.</p>
+</div></article>
+<h2 class="section-title" id="g4">Scales <small>20 to 25</small></h2>
+<button type="button" class="btn-primary all" data-copy="p20 p21 p22 p23 p24 p25">Copy all 6 Scales prompts</button>
+<article class="card" id="n20"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">20</span><h3 class="prompt-title">More servers</h3></div>
+<pre class="prompt-box" id="p20">Run my app on many servers. Add more when it gets busy.</pre>
+<button type="button" class="btn-copy" data-copy="p20">Copy</button>
+</div></article>
+<article class="card" id="n21"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">21</span><h3 class="prompt-title">Use a job queue</h3></div>
+<pre class="prompt-box" id="p21">Move emails, PDFs and exports to a background job queue.</pre>
+<button type="button" class="btn-copy" data-copy="p21">Copy</button>
+</div></article>
+<article class="card" id="n22"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">22</span><h3 class="prompt-title">Stateless servers</h3></div>
+<pre class="prompt-box" id="p22">Keep servers stateless. Put user sessions in Redis.</pre>
+<button type="button" class="btn-copy" data-copy="p22">Copy</button>
+</div></article>
+<article class="card" id="n23"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">23</span><h3 class="prompt-title">Load balancer</h3></div>
+<pre class="prompt-box" id="p23">Add a load balancer with health checks in front of my servers.</pre>
+<button type="button" class="btn-copy" data-copy="p23">Copy</button>
+</div></article>
+<article class="card" id="n24"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">24</span><h3 class="prompt-title">Circuit breakers</h3></div>
+<pre class="prompt-box" id="p24">Add circuit breakers. If a service keeps failing, pause calls to it.</pre>
+<button type="button" class="btn-copy" data-copy="p24">Copy</button>
+</div></article>
+<article class="card" id="n25"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">25</span><h3 class="prompt-title">Idempotency keys</h3></div>
+<pre class="prompt-box" id="p25">Use idempotency keys on payments. A second tap returns the same payment.</pre>
+<button type="button" class="btn-copy" data-copy="p25">Copy</button>
+</div></article>
+<h2 class="section-title" id="g5">Reliable <small>26 to 32</small></h2>
+<button type="button" class="btn-primary all" data-copy="p26 p27 p28 p29 p30 p31 p32">Copy all 7 Reliable prompts</button>
+<article class="card" id="n26"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">26</span><h3 class="prompt-title">Auto backups</h3></div>
+<pre class="prompt-box" id="p26">Back up the database every day. Test that we can restore it.</pre>
+<button type="button" class="btn-copy" data-copy="p26">Copy</button>
+</div></article>
+<article class="card" id="n27"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">27</span><h3 class="prompt-title">Structured logs</h3></div>
+<pre class="prompt-box" id="p27">Write logs as JSON with time, user, route and error.</pre>
+<button type="button" class="btn-copy" data-copy="p27">Copy</button>
+</div></article>
+<article class="card" id="n28"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">28</span><h3 class="prompt-title">Request tracing</h3></div>
+<pre class="prompt-box" id="p28">Add OpenTelemetry tracing across every service.</pre>
+<button type="button" class="btn-copy" data-copy="p28">Copy</button>
+</div></article>
+<article class="card" id="n29"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">29</span><h3 class="prompt-title">API timeouts</h3></div>
+<pre class="prompt-box" id="p29">Set a timeout on every API call. Then retry or show an error.</pre>
+<button type="button" class="btn-copy" data-copy="p29">Copy</button>
+</div></article>
+<article class="card" id="n30"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">30</span><h3 class="prompt-title">Integration tests</h3></div>
+<pre class="prompt-box" id="p30">Write integration tests for login, cart and payment.</pre>
+<button type="button" class="btn-copy" data-copy="p30">Copy</button>
+</div></article>
+<article class="card" id="n31"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">31</span><h3 class="prompt-title">Auto rollback</h3></div>
+<pre class="prompt-box" id="p31">Add auto rollback. If errors jump after a deploy, go back.</pre>
+<button type="button" class="btn-copy" data-copy="p31">Copy</button>
+</div></article>
+<article class="card" id="n32"><div class="grain" aria-hidden="true"></div><div class="in">
+<div class="prompt-head"><span class="prompt-num">32</span><h3 class="prompt-title">Watch p95 latency</h3></div>
+<pre class="prompt-box" id="p32">Track p95 latency for each route. Alert me if it is slow.</pre>
+<button type="button" class="btn-copy" data-copy="p32">Copy</button>
+</div></article>
+<h2 class="section-title" id="checks">Did Claude really do it?</h2>
+<p class="intro">Start a new chat and paste a check. It asks for the file and line that prove each answer. Read them, and try your app too.</p>
+<p class="intro">Scales and Reliable have no tested checking prompt yet.</p>
+<section class="card dark"><div class="grain" aria-hidden="true"></div><div class="in">
+<h3 class="card-title">Secure check</h3>
+<div class="code-wrap"><pre class="code-box" id="c-secure">Check my app. Do not change any file.
+Open the code and check each line below yourself. Do not trust comments, notes or earlier answers.
+
+1. Passwords: stored only as Argon2id hashes, with a new salt for each password.
+2. Secret keys: no secret API key is in any file or answer that the browser gets.
+3. Roles: the server checks the role on every admin page and every admin action.
+4. Database: no text from a user is joined into SQL.
+5. Limits: sign-in and every action that costs money has a limit per user and per IP, and returns 429.
+6. Cookies: the login cookie has HttpOnly, Secure and SameSite.
+7. Owner: for every private record, the server checks that it belongs to the signed-in user, for read, change, delete and lists.
+
+For each line write PASS, FAIL, NOT USED or NOT SURE, then the file and line number that proves it.
+No proof in the code means no PASS.
+Start with the score, like "3 of 7". Then list the FAIL lines first, with the one prompt I should send next to fix each.</pre><div class="code-fade" aria-hidden="true"></div></div>
+<div class="code-actions"><button type="button" class="toggle-btn" aria-expanded="false" aria-controls="c-secure">Show all</button></div>
+<button type="button" class="btn-primary" data-copy="c-secure">Copy the secure check</button>
+</div></section>
+<section class="card dark"><div class="grain" aria-hidden="true"></div><div class="in">
+<h3 class="card-title">Fast check</h3>
+<div class="code-wrap"><pre class="code-box" id="c-speed">Check my app. Do not change any file.
+Open the code and check each line below yourself. Do not trust comments, notes or earlier answers.
+
+1. Redis: the slowest page or query is kept in Redis, and the saved copy is cleared or renewed when its data changes.
+2. Search box: search while typing waits about 300 ms after the last letter, so one word is one request.
+3. Photos below the screen: they load only when you scroll near them, and the photos at the top load at once.
+4. Photo files: photos go out as WebP or AVIF, and close to the size they are shown, not in full camera size.
+5. Long lists: every list that can grow is sent in pages, and the server sets the limit, also for search results and comments.
+6. N+1: no list runs one more database query for each item on it.
+7. Brotli: HTML, CSS and JS go out with Brotli, with gzip as the backup.
+
+For each line write PASS, FAIL, NOT USED or NOT SURE, then the file and line number that proves it.
+No proof in the code means no PASS. If only some pages do it, write FAIL and name the pages that do not.
+NOT USED is only for a thing my app does not have, like no photos or no search while typing.
+If my host or CDN may do it, write NOT SURE and tell me how to check it there.
+Start with the score, like "3 of 7". Then list the FAIL lines first, with the one prompt I should send next to fix each.</pre><div class="code-fade" aria-hidden="true"></div></div>
+<div class="code-actions"><button type="button" class="toggle-btn" aria-expanded="false" aria-controls="c-speed">Show all</button></div>
+<button type="button" class="btn-primary" data-copy="c-speed">Copy the fast check</button>
+</div></section>
+<section class="card dark"><div class="grain" aria-hidden="true"></div><div class="in">
+<h3 class="card-title">Looks good check</h3>
+<div class="code-wrap"><pre class="code-box" id="c-design">Check my app. Do not change any file.
+Open the code and check each line below yourself. Do not trust comments, notes or earlier answers.
+
+1. Skeletons: every page that waits for data shows grey shapes like the real page, not a white screen or only the word "Loading".
+2. Likes and other small taps: the screen changes at once, and goes back if the server says no or the connection fails.
+3. Jumps: nothing moves down when photos, banners or data arrive late. Every photo has a width and height or a fixed shape.
+4. Small screens: every page fits a 360 px wide phone, a tablet and a laptop, with no sideways scroll.
+5. Empty pages: every list, search and comment box with nothing in it shows one line of help and one button or link.
+6. Page changes: moving from page to page has a soft change that takes less than 300 ms.
+
+For each line write PASS, FAIL, NOT USED or NOT SURE, then the file and line number that proves it.
+No proof in the code means no PASS. If only some pages do it, write FAIL and name the pages that do not.
+NOT USED is only for a thing my app does not have, like no likes.
+You read code and do not see the screen, so end with the two things I should look at myself on my phone.
+Start with the score, like "3 of 6". Then list the FAIL lines first, with the one prompt I should send next to fix each.</pre><div class="code-fade" aria-hidden="true"></div></div>
+<div class="code-actions"><button type="button" class="toggle-btn" aria-expanded="false" aria-controls="c-design">Show all</button></div>
+<button type="button" class="btn-primary" data-copy="c-design">Copy the looks good check</button>
+</div></section>
+<section class="card manilla"><div class="grain" aria-hidden="true"></div><div class="in">
+<h2 class="eyebrow">What happened when we tried them</h2>
+<ul class="points">
+<li><b>Fast:</b> all 7 prompts on 3 copies. 2 copies passed our 7 checks, but only after we ran the photo command by hand. The third still had no Redis and no WebP.</li>
+<li><b>Looks good:</b> all 6 prompts on 3 copies. All 3 passed our 6 checks.</li>
+<li><b>Secure:</b> the six prompts on 1 copy, 1 time. It passed our 7 checks. For number 15 that run used the reel’s sentence, “Keep secret API keys on the server. Never send them to the browser.”</li>
+<li><b>Secure check:</b> 49 of 49 answers matched what we knew, in 7 runs.</li>
+<li><b>Fast check:</b> 58 of 63 answers matched, in 9 runs. The other 5 were Brotli: it said NOT SURE.</li>
+<li><b>Looks good check:</b> 62 of 66 answers matched, in 11 runs. In 3 of the other 4 the check was right and we were wrong: one long word made the page slide sideways.</li>
+<li><b>Scales and Reliable:</b> we did not test these prompts.</li>
+</ul>
+<div class="limits-block"><h3 class="limits-title">Limits</h3>
+<ul class="limits">
+<li>Small test apps that we built. We put the problems in on purpose. Your app will be different.</li>
+<li>Only a few runs, with Claude Code and Opus 5.6, on 1 January 2027. Another day or model can answer differently.</li>
+<li>Claude could change files but could not run programs. Our Claude Code also reads our own notes, which can change answers.</li>
+</ul></div>
+</div></section>
+</main>
+<footer class="follow">Follow <a href="https://www.instagram.com/bytesized.systems/" target="_blank" rel="noopener noreferrer">@bytesized.systems</a></footer>
+<div class="sr-only" id="copy-status" role="status" aria-live="polite" aria-atomic="true"></div>
+</div>
+<script>
+
+(function () {
+
+  const liveRegion = document.getElementById("copy-status");
+  let announceTimer = null;
+
+  function announce(message) {
+    if (!liveRegion) return;
+    clearTimeout(announceTimer);
+    liveRegion.textContent = "";
+    announceTimer = setTimeout(function () {
+      liveRegion.textContent = message;
+    }, 30);
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "-9999px";
+    ta.style.width = "1px";
+    ta.style.height = "1px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+
+    const selection = document.getSelection();
+    const prevRange = selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+
+    try {
+      ta.focus({ preventScroll: true });
+    } catch (err) {
+      ta.focus();
+    }
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (err) {
+      ok = false;
+    }
+
+    document.body.removeChild(ta);
+    if (prevRange && selection) {
+      selection.removeAllRanges();
+      selection.addRange(prevRange);
+    }
+    return ok;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      return navigator.clipboard.writeText(text).then(
+        function () { return true; },
+        function () { return fallbackCopy(text); }
+      );
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function bindCopyButton(btn, getText, liveLabel) {
+    const defaultLabel = btn.textContent;
+    let resetTimer = null;
+
+    btn.addEventListener("click", function () {
+      copyText(getText()).then(function (ok) {
+        if (!ok) {
+          btn.textContent = "Hold the text to copy it";
+          announce("Could not copy. Hold the text to copy it.");
+          return;
+        }
+        clearTimeout(resetTimer);
+        btn.textContent = "Copied";
+        btn.classList.add("is-copied");
+        announce(liveLabel);
+        resetTimer = setTimeout(function () {
+          btn.textContent = defaultLabel;
+          btn.classList.remove("is-copied");
+        }, 2000);
+      });
+    });
+  }
+
+  document.querySelectorAll(".code-wrap").forEach(function (wrap) {
+    const code = wrap.querySelector(".code-box");
+    const toggle = wrap.parentNode.querySelector(".toggle-btn");
+    if (code.scrollHeight > 260) wrap.classList.add("has-overflow");
+    toggle.addEventListener("click", function () {
+      const open = wrap.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.textContent = open ? "Show less" : "Show all";
+    });
+  });
+
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    const ids = btn.dataset.copy.split(" ");
+    bindCopyButton(btn, function () {
+      return ids.map(function (id) { return document.getElementById(id).textContent; }).join("\n\n");
+    }, "Copied.");
+  });
+})();
+</script>
+</body>
+</html>
